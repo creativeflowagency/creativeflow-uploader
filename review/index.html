@@ -53,7 +53,7 @@
       <button class="btn good" type="button" id="approveBtn"></button>
     </div>
     <div class="acct" id="acctBox">
-      <button class="btn ghost" type="button" id="loginBtn" hidden>Log in</button>
+      <button class="btn ghost" type="button" id="loginBtn" hidden aria-hidden="true">Log in</button>
       <button class="acct-btn" type="button" id="acctBtn" aria-label="Your account" aria-haspopup="menu" aria-expanded="false" hidden></button>
     </div>
   </header>
@@ -296,7 +296,8 @@
   function clerkName() { var u = clerk && clerk.user; return u ? (u.fullName || u.firstName || '') : ''; }
   function renderAcct() {
     var u = clerk && clerk.user;
-    $('loginBtn').hidden = !!u || !clerk; $('acctBtn').hidden = !u;
+    // Clients never need an account here, so there's no Log in button; a signed-in team member still gets their account menu.
+    $('loginBtn').hidden = true; $('acctBtn').hidden = !u;
     if (!u) { $('acctMenu').hidden = true; return; }
     var email = (u.primaryEmailAddress && u.primaryEmailAddress.emailAddress) || '';
     var nm = clerkName() || email || 'You';
